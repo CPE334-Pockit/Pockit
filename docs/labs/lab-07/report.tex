@@ -33,7 +33,7 @@ On 26 November at 15:30 UTC, Polwarit reviewed \texttt{bf94b39}: ``The baseline 
 
 \textbf{GREEN, E2.} At \texttt{a5667e9}, the API suite passed 10 tests on disposable PostgreSQL and the dashboard passed 7. The assertions check rejection with no balance or history changes, correction in the same draft, and historical read-back. \gh{pull/97}{PR 97}. At \texttt{fafd392}, the dashboard passed 8 tests after the Add category follow-up. \gh{pull/99}{PR 99}.
 
-\textbf{Release, E3.} Polwarit approved \gh{pull/102}{release PR 102}. \gh{actions/runs/46131190313}{Exact-commit CI} and \gh{actions/runs/46131190356}{GCP deployment} succeeded. At 09:43 UTC on 28 November 2026 the new revision served 100\% of traffic. Public web and health/readiness checks passed; readiness reported database connected. A later readiness request returned HTTP 503; a retry returned HTTP 200 with the database connected at 10:45 UTC. The cause was not verified. Authenticated checks of the changed rule and preserved behavior on GCP are pending.
+\textbf{Release, E3.} Polwarit approved \gh{pull/102}{release PR 102}. \gh{actions/runs/46131190313}{Exact-commit CI} and \gh{actions/runs/46131190356}{GCP deployment} succeeded. At 09:43 UTC on 28 November 2026 the new revision served 100\% of traffic. Public web and health/readiness checks passed; readiness reported database connected. A later readiness request returned HTTP 503; a retry returned HTTP 200 with the database connected at 10:45 UTC. The cause was not verified. On the live deployment, User A entered THB 4 and THB 6 under the same category for a THB 10 purchase. The form showed the duplicate warning and disabled Save. Selecting a different category enabled Save. No purchase was submitted. User B signed in and saw the finance dashboard. Admin saw User access rather than the finance dashboard. Direct ownership checks and successful live persistence were not tested.
 \subsection{Selected implementation and test excerpts}
 \begin{verbatim}
 + if (source.type === "LOAN_TAKEN" &&
@@ -78,7 +78,7 @@ Live evidence gap & A passing build does not show the signed-in workflow. High f
 \begin{tabularx}{\linewidth}{lX}
 Check & Result and next action \\\hline
 Defects & No confirmed blocking defect. Readiness returned 503 once, then recovered; cause unknown. \\
-Live tests & Public smoke passed. Duplicate rejection, valid split, isolation and Administrator denial on GCP remain pending; Guntee to verify with synthetic accounts. \\
+Live tests & Public smoke and the signed-in duplicate form check passed. User B and Admin sign-ins worked. Live persistence and direct authorization checks were not run. \\
 Secrets & No credentials in the PDF. Private email handoff pending; Guntee to send before grading. \\
 \end{tabularx}
 
