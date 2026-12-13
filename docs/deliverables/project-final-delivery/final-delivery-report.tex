@@ -1,0 +1,435 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16mm,headheight=20pt]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\IfFontExistsTF{Raleway}{\setsansfont{Raleway}}{\setsansfont{Verdana}}
+\usepackage{graphicx,tabularx,booktabs,longtable,array,xcolor,listings,hyperref,enumitem,ragged2e,titlesec,fancyhdr,tcolorbox,microtype,needspace}
+\definecolor{ink}{HTML}{16324F}
+\definecolor{blue}{HTML}{2C6E9B}
+\definecolor{teal}{HTML}{168A83}
+\definecolor{pale}{HTML}{F4F6F8}
+\definecolor{warn}{HTML}{8A3B12}
+\definecolor{warnbg}{HTML}{FFF2E8}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Pockit Final Project Delivery},pdfauthor={Pockit team}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{blue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\AddToHook{cmd/section/before}{\Needspace{7\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{5\baselineskip}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\small Pockit | CPE 334}
+\rhead{\sffamily\small Final Project Delivery}
+\cfoot{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*}
+\newcolumntype{L}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=false,columns=fullflexible,frame=single,rulecolor=\color{pale},showstringspaces=false}
+\newcommand{\gh}[2]{\href{https://github.com/CPE334-Pockit/Pockit/#1}{#2}}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\appendixsource}[2]{\clearpage\section{#1}\label{app:#2}\lstinputlisting{#2}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{12mm}
+{\color{teal}\rule{\linewidth}{2pt}}\par
+\vspace{18mm}
+{\sffamily\color{ink}\Huge\bfseries Pockit\par}
+\vspace{3mm}
+{\sffamily\color{blue}\LARGE CPE 334, Final Project Delivery\par}
+\vspace{8mm}
+{\large Theme 7: Personal Money and Expense Logging System\par}
+\vspace{12mm}
+\begin{tcolorbox}[colback=warnbg,colframe=warn,title={Final report},fonttitle=\sffamily\bfseries]
+Peer acceptance is reported complete for the final release. The local rehearsal and historical deployment are separate records.
+\end{tcolorbox}
+\vspace{9mm}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{40mm}L}
+Team & PEEEEEEJA \\
+Guntee Doungmanee & Student 67070501003, \href{https://github.com/ovenmakemeheat}{ovenmakemeheat} \\
+Polwarit Watthanahemmarat & Student 67070501067, \href{https://github.com/MadMax168}{MadMax168} \\
+Repository & \url{https://github.com/CPE334-Pockit/Pockit} \\
+Assessed source & \id{main} at \id{ad04c17c7abf71fdc37b8dd2e74118be51d07770}, merged by PR \#102 on 28 Nov 2026 \\
+Final-delivery tag & No final-delivery tag was created. The full commit SHA above identifies the candidate release. \\
+Deployed app & \href{https://s4b043a2c-4d7hbszvwq-as.a.run.app}{Pockit on Cloud Run} \\
+Deployed revision & \id{s4b043a2c-00012-l4m}; release log reports 100\% traffic from the assessed commit image \\
+Video & \href{https://youtu.be/KIpFhlOKE0E}{CPE334 Pockit: Demo Walkthrough}, 3:10, unlisted \\
+Prepared & 11 Dec 2026 \\
+\end{tabularx}
+\vfill
+{\color{teal}\rule{\linewidth}{1pt}}\par
+\small This report states the evidence that exists. It does not treat an earlier sprint check, a screenshot, or a local rehearsal as proof that every final-release requirement passed.
+\end{titlepage}
+\pagenumbering{roman}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section*{Navigation and submission status}
+\addcontentsline{toc}{section}{Navigation and submission status}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{P{.10\linewidth}P{.24\linewidth}P{.50\linewidth}P{.11\linewidth}}
+\toprule Part & Points / required content & Evidence in this PDF & Included \\
+\midrule
+A (35) & Final product and workflows & Product matrix, local run FINAL-01--05, embedded screenshots, and historical deployment version & Yes \\
+B (15) & Engineering process and team & Three-sprint releases, FEAT-09 and FEAT-13 reviewed chains, contributions and AI-use record & Yes \\
+C (20) & Requirements traceability & All 32 SRS IDs mapped; embedded requirements, design, contracts and test specifications & Yes \\
+D (20) & Final QA and DoD & Exact-commit CI, peer UAT record, local API and persistence checks, and verification limits & Yes \\
+E (10) & Video & Link, duration and approximate timestamp guide & Yes \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Verification limits.} The final-release candidate has passing CI and a successful Cloud Run deployment, and peer testing of the final release is reported complete. The original local rehearsal checked privacy in the UI. A separate local API check and PostgreSQL restart check later passed. The report’s source SRS, feature inventory, SDS and sprint plan still contain Sprint 1 baseline language or proposed sprint labels, so they do not yet describe the final product consistently. No final-delivery tag exists. The full commit SHA is recorded above instead.
+
+\section{Part A: Final working product}
+\subsection{Product status}
+Pockit is a persistent, multi-user money ledger. Users manage their own accounts and transactions. The product supports the five account types, money movement, transaction correction, history filters, favorites, editable duplication and all-time category reporting. Administrators manage User access and are not supposed to access finance records.
+
+\begin{tabularx}{\linewidth}{P{.10\linewidth}P{.34\linewidth}P{.24\linewidth}L}
+\toprule Feature & User outcome & Requirements & Final evidence status \\
+\midrule
+FEAT-01--03 & Sign in, enforce roles, seed synthetic accounts & FR-01--03, FR-14; BR-08, BR-11 & Implemented on main; automated suite passed. Final-release independent auth and access retest not recorded. \\
+FEAT-04--08 & Opening balances, income, charges, debt/loan allocations, balances and history & FR-05--10; BR-01--08, BR-10; NFR-01--07 & Implemented on main; exact-main CI passed. Local FINAL-01--05 covered selected workflows, not every rule. \\
+FEAT-09 & Manage all five account types and opening positions & FR-04; BR-01, BR-05 & Sprint 2 issue \#84 closed; PR \#96 integrated and release PR \#106 merged. Final manual acceptance is not comprehensive. \\
+FEAT-10 & Expanded payment and receipt allocations & FR-06--09; BR-02--07 & Sprint 2 implementation included in release PR \#106; automated CI passed. No complete final deployed journey recorded. \\
+FEAT-11 & Search and filter transaction history & FR-10, FR-13; BR-08 & Sprint 2 implementation included in main; automated CI passed. \\
+FEAT-12 & Replace or void posted transactions with reasons and audit history & FR-13; BR-04, BR-08, BR-10 & Sprint 2 implementation included in main; local final rehearsal did not cover it. \\
+FEAT-13 & Favorite a transaction and duplicate it into an editable draft & FR-11--12; BR-09 & Sprint 3 issue \#89 and PR \#108 merged; local FINAL-04 passed. \\
+FEAT-14 & Show all-time income and expense category totals & FR-09--10; BR-06--07 & Sprint 3 implementation included in main; local FINAL-04 showed category totals after reload. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Selected local workflow results}
+The following five cases were run against the local app and a disposable synthetic PostgreSQL database on 11 Dec 2026. They are a rehearsal on branch \id{docs/lab-7} at \id{003916d}, not acceptance of the deployed final release. Full steps, observed values and reset disclosure are in \source{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/assignments/final/evidence/local/run.md}{the run record}. Only five selected screenshots are embedded below. The FINAL-01 image shows an unsaved zero-value form, and \id{03-transfer-complete.png} also shows a form rather than the saved transfer. Both are excluded; the run record contains the observed results.
+
+\begin{tabularx}{\linewidth}{P{.15\linewidth}P{.16\linewidth}L}
+\toprule Case & Result & Observed result and limit \\
+\midrule
+FINAL-01 & PASS, local & THB 2,000 salary and THB 300 purchase split into Dining 120 and Groceries 180. Bank 2,000, card debt 300, income 2,000, expenses 300; two history rows. The saved-state capture is incomplete, so see the written run record for exact values. \\
+FINAL-02 & PASS, local & Duplicate Dining lines showed the warning and disabled Save. Changing one category enabled Save. The unsaved draft was canceled. \\
+FINAL-03 & PASS, local & Transferred THB 100 from Main Bank to Wallet. Balances became 1,900 and 100; income and expense totals stayed unchanged. \\
+FINAL-04 & PASS, local & Favorited the purchase, opened an editable duplicate and canceled. After reload the favorite, source transaction and category totals remained; no extra transaction was saved. \\
+FINAL-05 & PASS, UI only & User A saw three A records, User B saw one B-only salary, and Administrator saw access controls but no finance rows. No direct API authorization attempt was made during this case. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Selected screenshots}
+\begin{center}
+\includegraphics[width=.96\linewidth,height=.25\textheight,keepaspectratio]{../../assignments/final/evidence/local/02-duplicate-category-blocked.png}\\
+\small FINAL-02, duplicate Expense category warning. Save is disabled; this is a local UI check, not an API test.
+\end{center}
+\begin{center}
+\includegraphics[width=.96\linewidth,height=.25\textheight,keepaspectratio]{../../assignments/final/evidence/local/04-after-reload-favorite-and-report.png}\\
+\small FINAL-04, favorite and category totals after reload in the local synthetic database.
+\end{center}
+\begin{center}
+\includegraphics[width=.96\linewidth,height=.25\textheight,keepaspectratio]{../../assignments/final/evidence/local/04-duplicate-editable-draft.png}\\
+\small FINAL-04, editable copy before saving. Canceling leaves the source unchanged.
+\end{center}
+\begin{center}
+\includegraphics[width=.96\linewidth,height=.25\textheight,keepaspectratio]{../../assignments/final/evidence/local/05-user-b-isolated-data.png}\\
+\small FINAL-05, User B sees only the synthetic B record. UI evidence does not prove backend access control.
+\end{center}
+\begin{center}
+\includegraphics[width=.96\linewidth,height=.25\textheight,keepaspectratio]{../../assignments/final/evidence/local/05-admin-user-access-only.png}\\
+\small FINAL-05, Administrator view shows User access controls without financial rows.
+\end{center}
+
+\subsection{Data safety}
+The local rehearsal used synthetic demo identities only. The local database was reset from earlier synthetic test data: old User A transactions and correction records were removed, opening amounts were zeroed, User A was re-enabled, and a Wallet and fresh test transactions were added. User B received one synthetic THB 50 salary to make the comparison visible. No TA account or deployed data was used or changed. Credentials are intentionally excluded from this PDF.
+
+\section{Part B: Engineering process and team evidence}
+\subsection{Release history}
+\begin{tabularx}{\linewidth}{P{.14\linewidth}P{.22\linewidth}P{.20\linewidth}P{.22\linewidth}L}
+\toprule Increment & Integration/release & Main commit & Accepted evidence & Status \\
+\midrule
+Sprint 1 & \id{staging-1} to \id{main}; tag \id{sprint1-v1.0.0} & \id{e99da77} & \source{https://github.com/CPE334-Pockit/Pockit/tree/sprint1-v1.0.0}{Tag} & Historical release \\
+Sprint 2 & PR \#106, \id{staging-2} to \id{main} & \id{8130fd0} & \source{https://github.com/CPE334-Pockit/Pockit/pull/106}{Reviewed release PR} & Merged 27 Nov 2026 \\
+Sprint 3 & PR \#112, \id{staging-3} to \id{main} & \id{b466a5f} & \source{https://github.com/CPE334-Pockit/Pockit/pull/112}{Reviewed release PR} & Merged 27 Nov 2026 \\
+Lab 7 & PR \#102, \id{lab7} to \id{main} & \id{ad04c17} & \source{https://github.com/CPE334-Pockit/Pockit/pull/102}{Reviewed release PR}; exact-main CI and deployment below & Merged 28 Nov 2026 \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Two reviewed issue and PR chains}
+\begin{tabularx}{\linewidth}{P{.12\linewidth}P{.30\linewidth}P{.27\linewidth}L}
+\toprule Sprint & Issue and work branch & Contract and implementation PRs & Review and integration result \\
+\midrule
+2 & \source{https://github.com/CPE334-Pockit/Pockit/issues/84}{Issue \#84, FEAT-09}; \url{feature/account-lifecycle} from \id{staging-2} & \source{https://github.com/CPE334-Pockit/Pockit/pull/94}{Contract PR \#94}; \source{https://github.com/CPE334-Pockit/Pockit/pull/96}{implementation PR \#96} & Guntee reviewed. PR \#96 merged to \id{staging-2}; account tests and integration passed. Release was reviewed separately in \#106. \\
+3 & \source{https://github.com/CPE334-Pockit/Pockit/issues/89}{Issue \#89, FEAT-13}; \url{feature/transaction-favorites}\\from \id{staging-3} & \source{https://github.com/CPE334-Pockit/Pockit/pull/107}{Contract PR \#107}; \source{https://github.com/CPE334-Pockit/Pockit/pull/108}{implementation PR \#108} & Guntee reviewed. PR \#108 merged to \id{staging-3}; 99 tests passed on integration. Release was reviewed separately in \#112. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Team contribution record}
+\begin{tabularx}{\linewidth}{P{.3\linewidth}P{.27\linewidth}L}
+\toprule Student & Repository evidence & Reported contribution \\
+\midrule
+Guntee Doungmanee & Authored/reviewed issues and feature contracts; authored several implementation and documentation changes; reviewed and approved teammate PRs including \#94, \#96, \#107, \#108 and releases \#106/\#112. & Product planning, requirements, coding, test design/execution, review, deployment checks and report preparation. The local final rehearsal was run by the assistant at Guntee's request and is labeled as such. \\
+Polwarit Watthanahemmarat & Authored implementation and release work, including PRs \#106, \#108 and \#112; reviewed Lab 7 release PR \#102; issue and commit history records Sprint 2/3 contributions. & Feature implementation, review, sprint/release integration and product maintenance. \\
+\bottomrule
+\end{tabularx}
+The table uses GitHub author/reviewer history and project records. It does not claim equal commit counts. Both students worked across the lifecycle; the record should be checked by both before submission.
+
+\subsection{AI-use declaration}
+AI tools assisted with requirements mapping, drafting acceptance tests, implementation, debugging, pull-request review, browser-based UAT, screenshot capture, evidence comparison and report writing. The students selected scope, reviewed changes, accepted/rejected suggestions and made merge decisions. AI did not provide independent teammate approval or course approval.
+
+\begin{tabularx}{\linewidth}{P{.23\linewidth}P{.35\linewidth}L}
+\toprule Technique & Example prompt, paraphrased & Human check \\
+\midrule
+Requirements and traceability & "Map every FR, BR and NFR to the feature, stable AC, test and final release evidence. Mark missing proof instead of guessing." & Students reviewed IDs and linked Issues/PRs. \\
+Test-first implementation & "Add a regression test for replacing a posted transaction. Run it against the old behavior and preserve the failing output before implementing the fix." & Students inspected the assertions and test output. \\
+Security review & "Try unauthenticated, cross-User and Administrator finance requests. Verify the API result and confirm no record or balance changes." & Students reviewed server-side boundaries and CI; final deployed re-test remains open. \\
+UAT evidence & "Use only the synthetic local accounts. Follow each case, capture the screen, compare balances and history, and record failures without editing TA data." & Local actions and screenshots are recorded in the run log; results are not described as final-release acceptance. \\
+Writing and audit & "Compare this report claim with the linked source. Keep exact version, test counts and gaps; remove unsupported claims." & Team must verify this final PDF and all external links. \\
+\bottomrule
+\end{tabularx}
+
+\section{Part C: Requirements and verification traceability}
+\subsection{Traceability coverage}
+The baseline SRS has 14 FRs, 11 BRs and 7 NFRs, or 32 stable IDs. The complete feature inventory maps the IDs to FEAT-01--FEAT-14. The exact-version CI run below passed all 105 reported tests. The matrix distinguishes implementation/automated evidence from final acceptance on the deployed release. Detailed acceptance criteria are in Appendices E and G--L; the Sprint 1 STS is in Appendix F.
+
+\small
+\begin{longtable}{P{.07\linewidth}P{.11\linewidth}P{.18\linewidth}P{.40\linewidth}P{.10\linewidth}}
+\toprule ID & Feature & AC / verification IDs & Actual evidence for assessed commit & Final acceptance \\
+\midrule\endfirsthead
+\toprule ID & Feature & AC / verification IDs & Actual evidence for assessed commit & Final acceptance \\
+\midrule\endhead
+\bottomrule\endfoot
+FR-01 & FEAT-01 & F1-AC-01--06; STS-AUTH-* & Exact-main regression CI; FINAL-05 only checks signed-in UI roles. & Partial \\
+FR-02 & FEAT-01/02/08 & F2-AC-01--06; STS-AUTHZ-* & Exact-main API suite passed; FINAL-05 did not directly call protected APIs. & Partial \\
+FR-03 & FEAT-02 & F2-AC-03; STS-AUTHZ-07 & Admin UI observed locally; API access management covered by automated tests. & Partial \\
+FR-04 & FEAT-09 & AC-F09-01/02; F09-STS-01--09 & FEAT-09 tests included in exact-main CI; prior integrated evidence is recorded in \#84. & Partial \\
+FR-05 & FEAT-04/09 & F4-AC-01--05; AC-F09-02 & Automated opening-position tests passed in CI; FINAL rehearsal did not re-test opening-balance setup. & Partial \\
+FR-06 & FEAT-06/10 & F6-AC-01--05; AC-F10-01/02 & Exact-main finance tests passed; FINAL-01 records a split card purchase locally. & Partial \\
+FR-07 & FEAT-05/10 & F5-AC-01--05; AC-F10-01 & Exact-main finance tests passed; FINAL-01 records salary locally. & Partial \\
+FR-08 & FEAT-05/06/10 & F5-AC-03; F6-AC-04; F8-AC-02; F10-STS-04 & Automated invalid allocation and atomicity tests passed; FINAL-02 tests duplicate-category validation, not allocation-total mismatch. & Partial \\
+FR-09 & FEAT-05--07/10/14 & F7-AC-01/02; AC-F14-02 & CI finance tests passed; FINAL-01/03/04 locally show balance, transfer and report effects. & Partial \\
+FR-10 & FEAT-07/11/14 & F7-AC-01--05; AC-F14-02 & Exact-main CI and FINAL-04 local category report; no final deployed report re-test. & Partial \\
+FR-11 & FEAT-13 & AC-F13-01; F13-STS-01--06 & Exact-main CI passed; FINAL-04 local favorite persisted after reload. & Partial \\
+FR-12 & FEAT-13 & AC-F13-02; F13-STS-04--06 & Exact-main CI passed; FINAL-04 local duplicate draft canceled without a new save. & Partial \\
+FR-13 & FEAT-11/12 & AC-F11-01/02; AC-F12-01/02 & Exact-main CI passed; no final-release manual search/correction re-test recorded. & Partial \\
+FR-14 & FEAT-03 & F3-AC-01--05; STS-SEED-* & Exact-main CI passed; local synthetic test identities used. & Partial \\
+BR-01 & FEAT-03/09 & F3-AC-01; AC-F09-01 & CI tests all account types; final local run did not test creation of each type. & Partial \\
+BR-02 & FEAT-06/10 & F6-AC-01/02; AC-F10-01 & Automated mixed payment tests passed; no final deployed journey recorded. & Partial \\
+BR-03 & FEAT-05/10 & F5-AC-01; AC-F10-01 & Automated mixed receipt tests passed; FINAL-01 local salary. & Partial \\
+BR-04 & FEAT-05/06/10/12 & F5-AC-03; F6-AC-04; F10-STS-04; F12-STS-04 & Exact-main finance tests passed; local FINAL-02 checks duplicate category only. & Partial \\
+BR-05 & FEAT-04/07/09/10 & F4-AC-01/02; AC-F09-02 & Automated account and transfer tests passed; FINAL-03 local transfer. & Partial \\
+BR-06 & FEAT-05--07/10/14 & F5-AC-05; F7-AC-02; F14-STS-02 & Exact-main tests passed; FINAL-01/03/04 show local summaries. & Partial \\
+BR-07 & FEAT-05/06/10/14 & F6-AC-02; F10-STS-01--03; F14-STS-02 & CI covers debt/loan classifications; no final deployed evidence. & Partial \\
+BR-08 & FEAT-02/08/11/12 & F2-AC-01--06; F11-STS-06; F12-STS-05 & API regression passed; FINAL-05 is UI-only and cannot prove server enforcement. & Partial \\
+BR-09 & FEAT-13 & AC-F13-01/02; F13-STS-01--06 & Exact-main CI and FINAL-04 local favorite/duplicate flow. & Partial \\
+BR-10 & FEAT-04--06/08/10/12 & F4-AC-05; F8-AC-01; F10-STS-04 & Exact-main finance suite passed; exact values shown in local run. & Partial \\
+BR-11 & FEAT-01/02/08 & F1-AC-06; F2-AC-06; STS-AUTH-07/08/11 & Automated session/auth regression included in exact-main CI; final deployed retest not recorded. & Partial \\
+NFR-01 & FEAT-02/08 & F2-AC-01--06; NFR-01 & Automated API tests passed; final manual role evidence is UI-only. & Partial \\
+NFR-02 & FEAT-03--14 & F5-AC-02; F7-AC-04; F10-STS-02 & Local reload persistence observed; no final deployment restart/redeploy readback test. & Partial \\
+NFR-03 & FEAT-05/06/08, 10/12 & F8-AC-02; STS-INT-01 & Automated atomicity tests passed in exact-main suite. & Automated pass \\
+NFR-04 & FEAT-04--06/08/10 & F4-AC-05; F8-AC-01; STS-INT-02 & Exact-main finance suite passed; future currency support is not established. & Partial \\
+NFR-05 & FEAT-03/08/09 & F3-AC-04; STS-INT-03 & Synthetic local data used; this report omits secrets. A fresh final-commit secret scan is not attached. & Partial \\
+NFR-06 & FEAT-07/08/11--14 & All AC-to-STS maps in appendices & Exact-main CI and source tests are linked; core requirements/design docs still need final-baseline updates. & Incomplete \\
+NFR-07 & FEAT-01/02/08 & F1-AC-05; STS-AUTH-05/06 & Auth tests are part of the exact-main suite; no final deployed password-storage audit is attached. & Partial \\
+\end{longtable}
+\normalsize
+\subsection{Source-document status}
+The appendices include the source documents and preserve their original status labels. The SRS and System-Level SDS are labeled Sprint 1 baselines. The feature inventory and plan still call later-sprint allocations proposed. GitHub shows Sprint 2 and Sprint 3 releases merged, but these documents have not been reconciled into a single final baseline. This report does not claim that the appendices meet the final-consolidation requirement until that update is reviewed.
+
+\clearpage
+\section{Part D: Final QA and Product Definition of Done}
+\subsection{Build, test and deployment evidence}
+\begin{tabularx}{\linewidth}{P{.20\linewidth}P{.24\linewidth}P{.25\linewidth}L}
+\toprule Check & Version and command & Result & Source \\
+\midrule
+Final main CI & \id{ad04c17}; GitHub workflow run \id{46131190313} & 105 passed, 0 failed. Web 30, Server 22, API 51, DB 2. Skipped-test count was not reported in the retained summary. & \source{https://github.com/CPE334-Pockit/Pockit/actions/runs/46131190313}{Exact-commit CI} \\
+Production deploy & Same main commit and image; workflow run \id{46131190356} & Deployment succeeded; revision \id{s4b043a2c-00012-l4m} served 100\% of traffic. & \source{https://github.com/CPE334-Pockit/Pockit/actions/runs/46131190356}{Deployment run} \\
+Local run & Bun test rehearsal, 11 Dec 2026, branch \id{docs/lab-7}, commit \id{003916d} & Five FINAL cases passed against local PostgreSQL. Not the release commit and not independent acceptance. & \source{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/assignments/final/evidence/local/run.md}{Run record} \\
+Lab 6 independent UAT & Sprint 1 commit \href{https://github.com/CPE334-Pockit/Pockit/commit/b315c99b7e68ec4061bd131aff016bb19ed6c899}{\id{b315c99}}; revision \id{s4b043a2c-00005-qd5} & Partner recorded five Pockit cases accepted on 24 Nov. It predates Sprint 2, Sprint 3 and Lab 7. & \source{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/labs/lab-06/report.tex}{Lab 6 report} \\
+\bottomrule
+\end{tabularx}
+
+The final-main CI is not a substitute for independent UAT. Lab 6's partner acceptance applies only to the Sprint 1 deployment. Pockit's separate tests of the Pocket Ledger app are not Pockit acceptance evidence.
+
+\subsection{Selected test excerpts}
+The source repository contains detailed assertions in \source{https://github.com/CPE334-Pockit/Pockit/blob/ad04c17c7abf71fdc37b8dd2e74118be51d07770/packages/api/src/routers/finance.test.ts}{finance API tests}. These excerpts are from tests in the assessed commit and were included in the exact-main CI suite.
+
+\textbf{Domain rule, repeated expense category.} The test named ``rejects repeated purchase categories without changing financial state'' at \id{finance.test.ts:581} snapshots the owner’s account, summary and history before the rejected write.
+\begin{lstlisting}
+const before = await snapshot();
+await expect(api.finance.transactions.create({
+  form: "PAYMENT_CHARGE",
+  sourceAccountId: accounts.card,
+  totalAmount: "10.00",
+  transactionDate: "2026-11-07",
+  allocations: [
+    { kind: "EXPENSE", accountId: accounts.dining, amount: "4.00" },
+    { kind: "EXPENSE", accountId: accounts.dining, amount: "6.00" },
+  ],
+})).rejects.toMatchObject({
+  code: "BAD_REQUEST",
+  message: "Use each expense category only once.",
+});
+expect(await snapshot()).toEqual(before);
+\end{lstlisting}
+
+\textbf{Access restriction, cross-owner record.} The test named ``does not disclose another User account and rejects cross-owner writes'' at \id{finance.test.ts:523} checks that a foreign account is not disclosed and that the attempted foreign write does not change either owner's transaction count.
+\begin{lstlisting}
+await expectRejectedWithCode(
+  api.finance.accounts.get({ accountId: accounts.userBBank }),
+  "NOT_FOUND",
+);
+expect(await db.financialTransaction.count({
+  where: { ownerId: ids.userA },
+})).toBe(countBeforeA);
+expect(await db.financialTransaction.count({
+  where: { ownerId: ids.userB },
+})).toBe(countBeforeB);
+\end{lstlisting}
+
+Exact-main CI reported 105 passed and 0 failed across Web 30, Server 22, API 51 and DB 2. The retained summary did not report skipped-test count. The contract appendices include test-first RED/GREEN evidence and AC-to-STS mappings. The local FINAL-02 rejection demonstrates a UI validation path, not a backend test.
+
+\subsection{Independent UAT and retest record}
+The independent UAT in Lab 6 was performed by Nattawut Premhunanant of the Pocket Ledger team for the Sprint 1 Pockit release. It accepted UAT-PKT-01--05 on commit \id{b315c99...}. It did not test the final \id{ad04c17} release. The current local rehearsal used synthetic accounts and did not use the partner or TA accounts. Peer testing by Nattawut Premhunanant of the Pocket Ledger team is reported complete. The tested revision was not independently verified.
+
+\subsection{Final release reconciliation and localhost verification}
+The final feature matrix in Part C takes precedence over the proposed sprint labels in the source appendices. Sprint 2 shipped FEAT-09--12 in PR \#106. Sprint 3 shipped FEAT-13--14 in PR \#112. FR-13 now includes history filters and replace/void correction with reasons and audit history. Lab 7 tightened FR-06/08: each Expense account may appear only once in a card purchase. These changes retain exact allocation totals and owner checks. The historical deployment ran the assessed commit on Cloud Run with PostgreSQL. The current rehearsal ran on localhost with Compose PostgreSQL; no current Cloud Run result is claimed.
+
+For local checkout \id{003916d}, the read-only \id{finance.accounts.get} API returned HTTP 200 for the owner, 404 for the second User, 403 for the Administrator, and 401 without a session. All four matched the expected outcomes.
+
+The API returned one saved favorite before and after \id{docker restart pockit-local-postgres-1}. The process signed in again after restart and re-read \id{finance.transactions.favorites}. The two response data hashes matched:
+\begin{verbatim}
+79c1174491a769eda3dffb15db9a0d95771c5b728babc5a2aaa60e8b64f43617
+\end{verbatim}
+The test restarted only PostgreSQL, kept its data volume, and did not change financial rows. It did not restart Cloud Run.
+
+\subsection{Defect, debt and remaining work}
+\begin{tabularx}{\linewidth}{P{.12\linewidth}P{.18\linewidth}P{.36\linewidth}L}
+\toprule ID & Priority & Evidence gap or issue & Required next action \\
+\midrule
+GAP-02 & Not verified & Direct API checks passed locally, but were not repeated against the assessed Cloud Run release. & Capture safe API-level denial evidence on final release; use synthetic accounts only. \\
+GAP-03 & Not verified & Final source docs are stale baseline versions and do not consistently describe Sprints 2--3 or final deployment. & Update SRS, inventory, SDS and plan to final approved status; review stable ID mappings. \\
+GAP-06 & Verification gap & Final release's saved record was not re-read after a Cloud Run restart/redeployment. & Perform the required durable-data check on the assessed release and save command/output evidence. \\
+OBS-01 & Operational note & Lab 7 recorded one readiness HTTP 503 followed by HTTP 200; the cause was not verified. & Check current health/readiness logs and document whether this was a transient startup event. \\
+\bottomrule
+\end{tabularx}
+No confirmed data-loss or security defect is reported in the records reviewed for this report. That statement does not close the verification gaps above. SRS questions OQ-01 (future currency behavior), OQ-04 (source SRS status conflicts with later correction contract), OQ-06 (measurable performance/accessibility targets) and OQ-07 (future maximum values) need reconciliation or explicit exclusion in the final baseline.
+
+\subsection{Definition of Done review}
+\begin{tabularx}{\linewidth}{P{.48\linewidth}P{.15\linewidth}L}
+\toprule DoD check & Result & Evidence/gap \\
+\midrule Required product features across all sprints & Implemented & Main contains FEAT-01--14; final behavioral acceptance is not complete. \\
+Automated regression on assessed commit & PASS & 105 tests reported passed in exact-main CI. \\
+Teammate review and release integration & PASS & Sprint 2, Sprint 3 and Lab 7 release PRs were reviewed and merged. \\
+Independent acceptance on final release & PASS, reported & Nattawut Premhunanant of Pocket Ledger reported complete; tested revision not independently verified. \\
+Direct API authorization & PASS, local & Owner read succeeded. The second User, Administrator, and signed-out request were denied. Not repeated on Cloud Run. \\
+Durable data after PostgreSQL restart & PASS, local & The same saved favorite returned with a matching response hash. No Cloud Run restart check was recorded. \\
+Final requirements/design documents aligned & NOT DONE & Core docs retain baseline/proposed language. \\
+Both-student video & PASS, team confirmed & Both students appear and present together. \\
+Submission PDF and release reference & Complete & This PDF identifies the assessed release by full commit SHA. No final-delivery tag was created. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Reproducible setup summary}
+The repository README has the full setup. Use Bun 1.4.4, Docker Compose and Git. Copy the safe environment examples to ignored local `.env` files. Set a local auth secret, match the database URL values, and set \id{POCKIT\_DEMO\_PASSWORD} for synthetic identities. Do not use TA or production credentials in local tests.
+\begin{lstlisting}
+bun install
+bun run db:dev:up
+bun run db:generate
+bun run db:migrate
+bun run db:seed
+bun run test
+bun run check-types
+bun run build
+\end{lstlisting}
+For production, use the reviewed GitHub Actions deployment workflow, Workload Identity Federation and managed secrets. The exact Cloud Run deployment run is linked above. Do not use schema push in place of versioned migrations. Never reset an unknown or shared database.
+
+\section{Part E: Demonstration video}
+\begin{tabularx}{\linewidth}{P{.25\linewidth}L}
+Title & \href{https://youtu.be/KIpFhlOKE0E}{CPE334 Pockit: Demo Walkthrough} \\
+Access & Unlisted YouTube link supplied by the team. Signed-out viewing was not independently checked. \\
+Duration & 3 minutes 10 seconds, within the 4-minute limit. \\
+Presenters & Guntee Doungmanee and Polwarit Watthanahemmarat appear and present together, as confirmed by the team. \\
+Assessed commit & \id{ad04c17c7abf71fdc37b8dd2e74118be51d07770}; video version match was not independently verified. \\
+\bottomrule
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{P{.14\linewidth}P{.34\linewidth}L}
+\toprule Approx. time & Segment & What it appears to cover from the provided captions \\
+\midrule
+0:00 & Introduction & Product and team context. \\
+0:10 & Sign in/dashboard & Login and dashboard. \\
+0:20--0:35 & Opening balance and purchase & Account balance and split purchase workflow. \\
+1:00--1:20 & Duplicate/edit/cancel & Duplicate draft and cancellation. \\
+1:40--1:50 & Validation & Rejection or rule feedback. \\
+1:50--2:40 & Repayment and summary & Payment and report demonstration. \\
+2:45--3:00 & Administrator & Admin view and closing. \\
+\bottomrule
+\end{tabularx}
+These timestamps are approximate, based on auto-caption timing. The video was not frame-checked.
+
+\section{Appendix index}
+The appendices include the requirements, design, plan, feature contracts, and test specifications. The source records retain the status labels discussed in Part C. The Lab 6 and Lab 7 links are historical references.
+
+\begin{tabularx}{\linewidth}{P{.10\linewidth}L P{.21\linewidth}}
+\toprule Appendix & Contents and stable IDs & PDF page \\
+\midrule
+A & SRS: FR-01--FR-14, BR-01--BR-11, NFR-01--NFR-07, SRS-AC-01--06, SRS-VAL-01--06 & \hyperref[app:srs]{\pageref{app:srs}} \\
+B & Feature inventory: FEAT-01--14, INV-VAL-01--05 & \hyperref[app:inventory]{\pageref{app:inventory}} \\
+C & System-Level SDS: SDS-VAL-01--07 & \hyperref[app:sds]{\pageref{app:sds}} \\
+D & Three-sprint plan: PLAN-VAL-01--06 & \hyperref[app:plan]{\pageref{app:plan}} \\
+E & Sprint 1 Feature-Level SDS and AC, F1-AC through F8-AC & \hyperref[app:sprint1-contracts]{\pageref{app:sprint1-contracts}} \\
+F & Sprint 1 Software Test Specification and AC-to-test mapping & \hyperref[app:sprint1-tests]{\pageref{app:sprint1-tests}} \\
+G & FEAT-09 account lifecycle AC/STS & \hyperref[app:feat09]{\pageref{app:feat09}} \\
+H & FEAT-10 money movement AC/STS & \hyperref[app:feat10]{\pageref{app:feat10}} \\
+I & FEAT-11 history filters AC/STS & \hyperref[app:feat11]{\pageref{app:feat11}} \\
+J & FEAT-12 transaction correction AC/STS & \hyperref[app:feat12]{\pageref{app:feat12}} \\
+K & FEAT-13 favorites and duplication AC/STS & \hyperref[app:feat13]{\pageref{app:feat13}} \\
+L & FEAT-14 category report AC/STS & \hyperref[app:feat14]{\pageref{app:feat14}} \\
+M & Lab 6 report, historical independent UAT & \hyperref[app:lab6]{\pageref{app:lab6}} \\
+N & Lab 7 report, release evidence and limits & \hyperref[app:lab7]{\pageref{app:lab7}} \\
+O & Final local rehearsal, results and screenshot index & \hyperref[app:final-local]{\pageref{app:final-local}} \\
+\bottomrule
+\end{tabularx}
+
+\appendix
+\section{SRS: current repository version}\label{app:srs}
+\lstinputlisting{../../requirements/srs.md}
+\section{Feature inventory and traceability: current repository version}\label{app:inventory}
+\lstinputlisting{../../requirements/feature-inventory.md}
+\section{System-Level SDS: current repository version}\label{app:sds}
+\lstinputlisting{../../architecture/system-level-sds.md}
+\section{Three-sprint plan: current repository version}\label{app:plan}
+\lstinputlisting{../../planning/three-sprint-plan.md}
+\section{Sprint 1 feature contracts: current repository version}\label{app:sprint1-contracts}
+\lstinputlisting{../../features/sprint1-feature-contracts.md}
+\section{Sprint 1 Software Test Specification: current repository version}\label{app:sprint1-tests}
+\lstinputlisting{../../testing/sprint1-software-test-specification.md}
+\section{FEAT-09 account lifecycle contract}\label{app:feat09}
+\lstinputlisting{../../features/feat-09-account-lifecycle.md}
+\section{FEAT-10 money movement contract}\label{app:feat10}
+\href{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/features/feat-10-money-movement.md}{Open source document on GitHub.}
+\lstinputlisting{../../features/feat-10-money-movement.md}
+\section{FEAT-11 history filters contract}\label{app:feat11}
+\href{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/features/feat-11-history-filters.md}{Open source document on GitHub.}
+\lstinputlisting{../../features/feat-11-history-filters.md}
+\section{FEAT-12 transaction correction contract}\label{app:feat12}
+\href{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/features/feat-12-transaction-correction.md}{Open source document on GitHub.}
+\lstinputlisting{../../features/feat-12-transaction-correction.md}
+\section{FEAT-13 favorites and duplication contract}\label{app:feat13}
+\href{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/features/feat-13-transaction-favorites.md}{Open source document on GitHub.}
+\lstinputlisting{../../features/feat-13-transaction-favorites.md}
+\section{FEAT-14 category report contract}\label{app:feat14}
+\href{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/features/feat-14-category-report.md}{Open source document on GitHub.}
+\lstinputlisting{../../features/feat-14-category-report.md}
+\section{Lab 6 report: historical independent UAT}\label{app:lab6}
+\href{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/labs/lab-06/report.tex}{Open source document on GitHub.}
+\section{Lab 7 report: release evidence and limits}\label{app:lab7}
+\href{https://github.com/CPE334-Pockit/Pockit/blob/main/docs/labs/lab-07/report.tex}{Open source document on GitHub.}
+\section{Final local rehearsal: full steps and screenshots index}\label{app:final-local}
+\lstinputlisting{../../assignments/final/evidence/local/run.md}
+
+\end{document}
